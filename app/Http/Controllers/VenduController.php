@@ -81,7 +81,7 @@ class VenduController extends Controller
                         'produit_id' => ['required'],
                         'programmation_id' => ['required'],
                         'qteVendu' => ['required'],
-                        'pu' => ['required', 'numeric', 'min:75000'],
+                        'pu' => ['required', 'numeric', 'min:74000'],
                     ]);
 
                     if ($vente->transport) {
@@ -89,7 +89,7 @@ class VenduController extends Controller
                             'produit_id' => ['required'],
                             'programmation_id' => ['required'],
                             'qteVendu' => ['required'],
-                            'pu' => ['required', 'numeric', 'min:75000'],
+                            'pu' => ['required', 'numeric', 'min:74000'],
                             'transport' => ['required'],
                         ]);
                     }
@@ -98,7 +98,7 @@ class VenduController extends Controller
                         'produit_id' => ['required'],
                         'programmation_id' => ['required'],
                         'qteVendu' => ['required'],
-                        'pu' => ['required', 'numeric', 'min:75000'],
+                        'pu' => ['required', 'numeric', 'min:74000'],
                         'remise' => ['required'],
                     ]);
 
@@ -107,7 +107,7 @@ class VenduController extends Controller
                             'produit_id' => ['required'],
                             'programmation_id' => ['required'],
                             'qteVendu' => ['required'],
-                            'pu' => ['required', 'numeric', 'min:75000'],
+                            'pu' => ['required', 'numeric', 'min:74000'],
                             'transport' => ['required'],
                         ]);
                     }
@@ -137,7 +137,6 @@ class VenduController extends Controller
                     $ventes = $vente->update();
 
                     if ($ventes) {
-
                         if ($ver) {
                             $commander = Commander::findOrFail($vente->commande_client_id);
                             $commanders = $commander->update([
@@ -179,7 +178,7 @@ class VenduController extends Controller
                         'produit_id' => ['required'],
                         'programmation_id' => ['required', new VenduDoublonProduitStokValide($request->programmation_id, $vente->id)],
                         'qteVendu' => ['required', new CheckStock($request->programmation_id), new CheckQuantite($vente)],
-                        'pu' => ['required', 'numeric', 'min:75000'],
+                        'pu' => ['required', 'numeric', 'min:74000'],
                         'qteTotal' => ['required', new CheckQuanteCde($vente)]
                     ]);
 
@@ -188,7 +187,7 @@ class VenduController extends Controller
                             'produit_id' => ['required'],
                             'programmation_id' => ['required', new VenduDoublonProduitStokValide($request->programmation_id, $vente->id)],
                             'qteVendu' => ['required', new CheckStock($request->programmation_id), new CheckQuantite($vente)],
-                            'pu' => ['required', 'numeric', 'min:75000'],
+                            'pu' => ['required', 'numeric', 'min:74000'],
                             'qteTotal' => ['required', new CheckQuanteCde($vente)],
                             'transport' => ['required']
                         ]);
@@ -199,7 +198,7 @@ class VenduController extends Controller
                         'produit_id' => ['required'],
                         'programmation_id' => ['required', new VenduDoublonProduitStokValide($request->programmation_id, $vente->id)],
                         'qteVendu' => ['required', new CheckStock($request->programmation_id), new CheckQuantite($vente)],
-                        'pu' => ['required', 'numeric', 'min:75000'],
+                        'pu' => ['required', 'numeric', 'min:74000'],
                         'remise' => ['required'],
                         'qteTotal' => ['required', new CheckQuanteCde($vente)],
                     ]);
@@ -208,7 +207,7 @@ class VenduController extends Controller
                             'produit_id' => ['required'],
                             'programmation_id' => ['required', new VenduDoublonProduitStokValide($request->programmation_id, $vente->id)],
                             'qteVendu' => ['required', new CheckStock($request->programmation_id), new CheckQuantite($vente)],
-                            'pu' => ['required', 'numeric', 'min:75000'],
+                            'pu' => ['required', 'numeric', 'min:74000'],
                             'qteTotal' => ['required', new CheckQuanteCde($vente)],
                             'transport' => ['required']
                         ]);
